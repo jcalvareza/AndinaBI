@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andina BI | Dashboard Ejecutivo</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Andina BI</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" onclick="showPage('summary')">Resumen Ejecutivo</li>
+                    <li onclick="showPage('sales')">Análisis de Ventas</li>
+                    <li onclick="showPage('inventory')">Inventario</li>
+                    <li onclick="showPage('portfolio')">Cartera</li>
+                    <li onclick="showPage('financial')">Finanzas</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Resumen Ejecutivo</h1>
+                <div class="header-controls">
+                    <button id="btnResetFilters" class="btn-reset" onclick="resetFilters()" style="display: none;">
+                        🔄 Restablecer Filtros
+                    </button>
+                    <div class="date-filter">
+                        <span>Última actualización: 29 Nov 2025</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="card kpi-card" data-section="sales financial">
+                    <h3>Ventas Totales</h3>
+                    <div class="value">$14.5B</div>
+                    <div class="trend positive">▲ 12.5% vs mes anterior</div>
+                </div>
+                <div class="card kpi-card" data-section="sales financial">
+                    <h3>Margen Bruto</h3>
+                    <div class="value">28.4%</div>
+                    <div class="trend positive">▲ 1.2% vs objetivo</div>
+                </div>
+                <div class="card kpi-card" data-section="portfolio financial">
+                    <h3>Cartera Vencida</h3>
+                    <div class="value">$2.1B</div>
+                    <div class="trend negative">▼ 5.3% riesgo alto</div>
+                </div>
+                <div class="card kpi-card" data-section="inventory financial">
+                    <h3>Inventario</h3>
+                    <div class="value">$8.4B</div>
+                    <div class="trend neutral">● 45 días rotación</div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="charts-grid">
+                <div class="card chart-container" data-section="sales">
+                    <div class="chart-header">
+                        <h3>Tendencia de Ventas</h3>
+                        <div class="chart-controls">
+                            <button class="btn-filter active" onclick="updateSalesPeriod('1Y')">1A</button>
+                            <button class="btn-filter" onclick="updateSalesPeriod('6M')">6M</button>
+                            <button class="btn-filter" onclick="updateSalesPeriod('3M')">3M</button>
+                        </div>
+                    </div>
+                    <canvas id="salesTrendChart"></canvas>
+                </div>
+                <div class="card chart-container" data-section="sales">
+                    <h3>Mix de Ventas por Categoría</h3>
+                    <p class="chart-hint">💡 Click en un segmento para filtrar</p>
+                    <canvas id="categoryMixChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="charts-grid">
+                <div class="card chart-container" data-section="sales">
+                    <h3>Top 5 Regiones</h3>
+                    <p class="chart-hint">💡 Click en una barra para filtrar</p>
+                    <canvas id="regionChart"></canvas>
+                </div>
+                <div class="card chart-container" data-section="portfolio">
+                    <h3>Estado de Cartera</h3>
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Alerts Section -->
+            <div class="card alerts-section" data-section="inventory portfolio">
+                <h3>Alertas Estratégicas</h3>
+                <div class="alert-item high-priority" data-section="inventory">
+                    <span class="tag">ALTA</span>
+                    <p>3 Productos clave con stock crítico (< 15 días)</p>
+                </div>
+                <div class="alert-item medium-priority" data-section="portfolio">
+                    <span class="tag">MEDIA</span>
+                    <p>Incremento de mora en región Caribe (+2.5%)</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

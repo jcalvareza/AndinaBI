@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Técnica | Andina BI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --text: #1e293b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #334155;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 2rem;
+        }
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9em;
+            color: #0f172a;
+        }
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        blockquote {
+            border-left: 4px solid var(--primary);
+            margin: 1.5rem 0;
+            padding: 1rem 1.5rem;
+            background: #eff6ff;
+            border-radius: 0 8px 8px 0;
+            color: #1e40af;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        th, td {
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Volver al Hub</a>
+        <h1>Solución de Business Intelligence - Comercializadora Andina S.A.S.</h1>
+<p>Esta solución proporciona una plataforma integral de análisis de datos para Comercializadora Andina, transformando datos operativos en insights estratégicos.</p>
+<h2>Arquitectura</h2>
+<p>La solución sigue una arquitectura moderna de BI:</p>
+<ol>
+<li><strong>Fuentes de Datos</strong>: Archivos CSV (Ventas, Inventario, Cartera, etc.)</li>
+<li><strong>ETL Pipeline</strong>: Python (Pandas) para extracción, limpieza y transformación.</li>
+<li><strong>Data Warehouse</strong>: Modelo Estrella (Star Schema) almacenado en CSVs procesados (simulando DB).</li>
+<li><strong>Analytics Engine</strong>: Python (Scikit-learn) para ML y detección de anomalías.</li>
+<li><strong>Visualización</strong>: Dashboard Web interactivo (HTML/JS/Chart.js) y Reportes HTML estáticos.</li>
+</ol>
+<h2>Estructura del Proyecto</h2>
+<pre><code>nuevo andina/
+├── datos/                  # Datos fuente (CSV originales)
+├── sql/                    # Scripts SQL (Schema y Queries)
+├── python/                 # Código fuente Python
+│   ├── etl_pipeline.py     # Proceso ETL
+│   ├── kpi_calculator.py   # Cálculo de métricas
+│   ├── advanced_analytics.py # Modelos ML
+│   ├── financial_report.py # Generador de reportes
+│   ├── problem_detector.py # Motor de reglas de negocio
+│   ├── solutions_roadmap.py # Generador de estrategias
+│   └── run_full_pipeline.py # Orquestador principal
+├── dashboard/              # Aplicación Web
+│   ├── index.html
+│   ├── dashboard.css
+│   └── dashboard.js
+├── output/                 # Resultados generados (DW y Reportes)
+└── docs/                   # Documentación
+</code></pre>
+<h2>Instalación y Ejecución</h2>
+<ol>
+<li>
+<p><strong>Requisitos</strong>: Python 3.8+, Pandas, Numpy, Scikit-learn, Jinja2.<br />
+<code>bash
+    pip install pandas numpy scikit-learn jinja2</code></p>
+</li>
+<li>
+<p><strong>Ejecutar Pipeline Completo</strong>:<br />
+<code>bash
+    python python/run_full_pipeline.py</code><br />
+    Esto ejecutará el ETL, calculará KPIs, correrá modelos de ML y generará los reportes en la carpeta <code>output/</code>.</p>
+</li>
+<li>
+<p><strong>Ver Dashboard</strong>:<br />
+    Abrir <code>dashboard/index.html</code> en cualquier navegador web moderno.</p>
+</li>
+</ol>
+<h2>Componentes Clave</h2>
+<ul>
+<li><strong>Modelo Estrella</strong>: Tablas de hechos (Ventas, Inventario, Cartera) y Dimensiones (Cliente, Producto, Tiempo).</li>
+<li><strong>Detección de Anomalías</strong>: Algoritmo Isolation Forest para identificar transacciones inusuales.</li>
+<li><strong>Segmentación</strong>: Clustering K-Means para agrupar clientes por comportamiento (RFM).</li>
+<li><strong>Roadmap Estratégico</strong>: Generación automática de planes de acción basados en problemas detectados.</li>
+</ul>
+<h2>Contacto</h2>
+<p>Desarrollado por el equipo de Data &amp; Analytics.</p>
+    </div>
+</body>
+</html>
